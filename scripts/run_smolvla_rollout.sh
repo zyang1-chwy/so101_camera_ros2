@@ -9,7 +9,7 @@ export LD_LIBRARY_PATH="$CONDA_ENV/lib:${LD_LIBRARY_PATH:-}"
 export PYTHONPATH="/home/zyang1/git/lerobot/src:${PYTHONPATH:-}"
 
 POLICY="/home/zyang1/git/lerobot/outputs/train/so101_smolvla_pick/checkpoints/005000/pretrained_model"
-PORT="/dev/serial/by-id/usb-1a86_USB_Single_Serial_5A7A054773-if00"
+PORT="/dev/ttyACM1"
 CALIB="/home/zyang1/.cache/huggingface/lerobot/calibration/robots/so_follower"
 
 CAMERAS='{"wrist":{"type":"opencv","index_or_path":"/dev/video9","width":640,"height":480,"fps":15,"warmup_s":5,"fourcc":"MJPG"},"front":{"type":"intelrealsense","serial_number_or_name":"333422304649","width":640,"height":480,"fps":15,"use_rgb":true,"use_depth":false}}'

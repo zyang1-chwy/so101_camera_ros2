@@ -11,9 +11,8 @@ uses the local LeRobot checkout at `/home/zyang1/git/lerobot`.
 
 ## One-time shell setup
 
-Run this in every new terminal before a LeRobot command. The leader port is the
-only setup-specific value not known by this repository; find it with
-`lerobot-find-port` and replace the placeholder.
+Run this in every new terminal before a LeRobot command. This setup uses
+`/dev/ttyACM0` for the leader and `/dev/ttyACM1` for the follower.
 
 ```bash
 source /home/zyang1/miniconda3/bin/activate lerobot
@@ -23,8 +22,8 @@ export LEROBOT_ENV=/home/zyang1/miniconda3/envs/lerobot
 export PYTHONPATH="$LEROBOT_ROOT/src:${PYTHONPATH:-}"
 export LD_LIBRARY_PATH="$LEROBOT_ENV/lib:${LD_LIBRARY_PATH:-}"
 
-export FOLLOWER_PORT=/dev/serial/by-id/usb-1a86_USB_Single_Serial_5A7A054773-if00
-export LEADER_PORT=/dev/serial/by-id/REPLACE_WITH_LEADER
+export LEADER_PORT=/dev/ttyACM0
+export FOLLOWER_PORT=/dev/ttyACM1
 export FOLLOWER_ID=so101_follower
 export LEADER_ID=so101_leader
 export FOLLOWER_CALIBRATION_DIR="$HOME/.cache/huggingface/lerobot/calibration/robots/so_follower"
@@ -41,10 +40,9 @@ export CAMERAS_RGB='{"wrist":{"type":"opencv","index_or_path":"'"$WRIST_CAMERA"'
 export CAMERAS_RGBD='{"wrist":{"type":"opencv","index_or_path":"'"$WRIST_CAMERA"'","width":640,"height":480,"fps":'"$FPS"',"warmup_s":5,"fourcc":"MJPG"},"front":{"type":"intelrealsense","serial_number_or_name":"'"$FRONT_REALSENSE_SERIAL"'","width":640,"height":480,"fps":'"$FPS"',"use_rgb":true,"use_depth":true}}'
 ```
 
-The fixed follower port, wrist camera (`/dev/video9`), and front-camera serial
-are the values used by [`scripts/run_smolvla_rollout.sh`](../scripts/run_smolvla_rollout.sh).
-If USB device numbering changes, use `/dev/serial/by-id/...` for arms and update
-the camera variables above rather than changing every command.
+The arm ports, wrist camera (`/dev/video9`), and front-camera serial are the
+values used by the local command references. Verify the ACM numbering after
+reconnecting either arm; run `lerobot-find-port` if a connection fails.
 
 ## Discover ports and set up motors
 
