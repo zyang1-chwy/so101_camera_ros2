@@ -22,7 +22,8 @@ for this arm.
 Set the dataset and task once, replacing the example names as needed.
 
 ```bash
-export HF_USER="$(hf auth whoami | awk -F': *' 'NR==1 {print $2}')"
+export HF_USER=YOUR_HUGGING_FACE_USERNAME
+test -n "$HF_USER" && test "$HF_USER" != YOUR_HUGGING_FACE_USERNAME
 export DATASET="$HF_USER/so101_pick_blue_toy"
 export TASK="Pick up the blue toy"
 export DEVICE=cuda

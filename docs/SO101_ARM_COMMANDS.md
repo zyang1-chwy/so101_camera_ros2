@@ -102,13 +102,18 @@ lerobot-teleoperate \
 
 ## Collect RGB demonstrations
 
-Set `HF_USER` once after `hf auth login`, then choose a clear task name. While
-recording: **Right Arrow** saves the episode, **Left Arrow** discards and
+Set `HF_USER` to your Hugging Face username (not necessarily your GitHub
+username), then choose a clear task name. Do not rely on `hf auth whoami` in
+this command: it makes a network request, and a failed lookup can leave the
+username empty. The guard below prevents an empty username from turning the
+dataset name into a root-level path such as `/so101_pick_blue_toy`.
+While recording: **Right Arrow** saves the episode, **Left Arrow** discards and
 re-records it, and **Escape** ends the session. Inspect the dataset before
 training.
 
 ```bash
-export HF_USER="$(hf auth whoami | awk -F': *' 'NR==1 {print $2}')"
+export HF_USER=YOUR_HUGGING_FACE_USERNAME
+test -n "$HF_USER" && test "$HF_USER" != YOUR_HUGGING_FACE_USERNAME
 export DATASET="$HF_USER/so101_pick_blue_toy"
 export TASK="Pick up the blue toy"
 
@@ -142,6 +147,7 @@ dataset only with a policy configuration that has a matching depth feature.
 
 ```bash
 export DATASET="$HF_USER/so101_pick_blue_toy_rgbd"
+test -n "$HF_USER" && test "${DATASET#/}" = "$DATASET"
 
 lerobot-record \
   --robot.type=so101_follower \
