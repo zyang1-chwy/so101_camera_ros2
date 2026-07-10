@@ -1,0 +1,29 @@
+services:
+  camera:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: so101-camera-ros2:latest
+    container_name: so101_camera
+    network_mode: host
+    privileged: true
+    ipc: host
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    volumes:
+      - /dev:/dev
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./ros2_ws/src:/camera_ws/src
+    environment:
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
+      RMW_IMPLEMENTATION: ${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+      CAMERA_PROFILE: ${CAMERA_PROFILE:-all}
+      EXTRA_ROS_ARGS: ${EXTRA_ROS_ARGS:-}
+      DISPLAY: ${DISPLAY:-:0}
+      QT_X11_NO_MITSHM: "1"
+    command: >
+      bash -lc "source /opt/ros/humble/setup.bash &&
+      source /camera_ws/install/setup.bash &&
+      exec bash"
+    stdin_open: true
+    tty: true
